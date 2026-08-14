@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Junaid ❤️</title>
+
+  <!-- Google Fonts import -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-color-1: #2b0008;
+      --bg-color-2: #5c0011;
+      --bg-color-3: #8a001a;
+      --primary-color: #ff1744; /* Vivid Red */
+      --secondary-color: #d50000; /* Deep Crimson */
+      --accent-white: #ffffff;
+      --text-main: #2c3e50;
+      --card-bg: rgba(255, 255, 255, 0.93);
+      --font-royal: 'Great Vibes', cursive;
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Poppins', sans-serif;
+      --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaliq', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      /* Deep Aesthetic Red & Ruby Gradient Background */
+      background: linear-gradient(135deg, #2b0008 0%, #5c0011 50%, #8a001a 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating Red & White Glitters Background */
+    .glitter-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .glitter-particle {
+      position: absolute;
+      bottom: -10%;
+      color: #ffffff;
+      opacity: 0.85;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 20px rgba(255, 23, 68, 0.9);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0.9; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(1.3); opacity: 0; }
+    }
+
+    /* Glassmorphism Main Card Container */
+    .container {
+      width: 90%;
+      max-width: 480px;
+      padding: 35px 25px;
+      background: var(--card-bg);
+      border-radius: 35px;
+      box-shadow: 0 20px 45px rgba(255, 23, 68, 0.35), 0 0 30px rgba(255, 255, 255, 0.2);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      backdrop-filter: blur(15px);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      margin: 20px 0;
+    }
+
+    .heart-icon {
+      font-size: 50px;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+      animation: pulse 1.5s infinite;
+      filter: drop-shadow(0 0 12px rgba(255, 23, 68, 0.6));
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .birthday-heading {
+      font-family: var(--font-royal);
+      background: linear-gradient(135deg, #d50000, #ff1744);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 3.6rem;
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    }
+
+    .sub-text {
+      font-family: var(--font-heading);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+
+    /* Buttons Style */
+    .btn-main {
+      padding: 16px 36px;
+      border: none;
+      background: linear-gradient(135deg, #d50000, #ff1744);
+      color: white;
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-style: italic;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(213, 0, 0, 0.45), 0 0 15px rgba(255, 255, 255, 0.4);
+      transition: all 0.35s ease;
+      margin-top: 22px;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 28px rgba(213, 0, 0, 0.6);
+    }
+
+    /* Quiz Section */
+    #quiz-page { display: none; }
+
+    .quiz-box { display: flex; flex-direction: column; gap: 16px; }
+
+    .question-text {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      color: var(--text-main);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      padding: 15px 22px;
+      border: 2px solid var(--secondary-color);
+      background-color: #ffffff;
+      color: #b71c1c;
+      font-family: var(--font-body);
+      font-size: 15px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .option-btn:hover {
+      background: linear-gradient(135deg, #d50000, #ff1744);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(213, 0, 0, 0.35);
+    }
+
+    .error-msg {
+      color: #b71c1c;
+      font-size: 15px;
+      margin-top: 15px;
+      display: none;
+      font-weight: 600;
+    }
+
+    /* Gift Box Section */
+    #gift-page {
+      display: none;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .gift-box {
+      font-size: 90px;
+      cursor: pointer;
+      margin: 20px 0;
+      display: inline-block;
+      animation: shake 1.2s infinite;
+      transition: transform 0.3s;
+      filter: drop-shadow(0 0 15px rgba(255, 23, 68, 0.6));
+    }
+
+    .gift-box:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-10deg); }
+      40% { transform: rotate(10deg); }
+      60% { transform: rotate(-5px); }
+      80% { transform: rotate(5px); }
+    }
+
+    .click-hint {
+      font-family: var(--font-heading);
+      font-style: italic;
+      color: #b71c1c;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* Letter Section */
+    #letter-page {
+      display: none;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .letter-title {
+      font-family: var(--font-royal);
+      color: #b71c1c;
+      font-size: 3.2rem;
+      margin-bottom: 8px;
+    }
+
+    .letter-box {
+      background: linear-gradient(135deg, #ffffff, #fff5f6);
+      padding: 28px 22px;
+      border-radius: 25px;
+      border: 2px dashed #ff1744;
+      box-shadow: inset 0 0 15px rgba(255, 23, 68, 0.08);
+    }
+
+    .urdu-letter {
+      font-family: var(--font-urdu);
+      direction: rtl;
+      font-size: 20px;
+      line-height: 2.3;
+      color: #2c0008;
+      margin-bottom: 12px;
+    }
+
+    /* Footer Sender Name */
+    .footer-credits {
+      position: relative;
+      z-index: 10;
+      margin-bottom: 15px;
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #ffffff;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(255, 23, 68, 0.9), 0 0 20px rgba(255,255,255,0.7);
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-438.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating Glitters Background -->
+  <div class="glitter-background" id="glitter-container"></div>
+
+  <div class="container">
+    
+    <!-- PAGE 1: Welcome Page -->
+    <div id="welcome-page">
+      <div class="heart-icon">❤️</div>
+      <h1 class="birthday-heading">Happy Birthday<br>Junaid</h1>
+      <p class="sub-text">Aapke liye ek chota sa surprise hai! Kya aap ready ho?</p>
+      <button class="btn-main" onclick="startQuiz()">START LOVE QUIZ ✨</button>
+    </div>
+
+    <!-- PAGE 2: Love Quiz Page -->
+    <div id="quiz-page">
+      <div class="heart-icon">💎</div>
+      <div id="question-text" class="question-text">Loading Quiz...</div>
+      <div id="options-container" class="quiz-box"></div>
+      <div id="error-msg" class="error-msg">Ops! Galat jawab, fir se try karo 😜</div>
+    </div>
+
+    <!-- PAGE 2.5: Gift Box Page -->
+    <div id="gift-page">
+      <div class="heart-icon">🎁</div>
+      <p class="click-hint">Aapne Quiz Jeet Liya! <br> Niche Gift Par Click Karo ❤️</p>
+      <div class="gift-box" onclick="openGift()">🎁</div>
+    </div>
+
+    <!-- PAGE 3: Birthday Letter Page -->
+    <div id="letter-page">
+      <div class="heart-icon">🎂</div>
+      <h2 class="letter-title">My Special Wishes</h2>
+      <div class="letter-box">
+        <div class="urdu-letter">
+          آپ کی سالگرہ کے موقع پر، میری خواہش ہے کہ خدا آپ کو وہ سب عطا کرے جو آپ کے پیارے دل کی خواہش ہے۔ میں واقعی خوش قسمت ہوں کہ آپ جیسے انسان میں محبت ملی۔ سالگرہ مبارک!
+        </div>
+        <div style="font-size: 30px;">🎂✨❤️✨🎁</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Background Footer Sender Name -->
+  <div class="footer-credits">
+    Made with ❤️ by Ashiya
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "1. Ham pehle bar kab mile the?",
+        options: ["Nani ke ghar 2017 me", "School me 2018 me", "Park me 2016 me"],
+        correct: 0
+      },
+      {
+        question: "2. Maine kab propose kiya tha?",
+        options: ["14/02/2019", "12/08/2019", "25/12/2019"],
+        correct: 1
+      },
+      {
+        question: "3. Hamare relationship ko kitne saal hue hai?",
+        options: ["5 Years", "7 Years", "6 Years"],
+        correct: 1
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+
+    const welcomePage = document.getElementById("welcome-page");
+    const quizPage = document.getElementById("quiz-page");
+    const giftPage = document.getElementById("gift-page");
+    const letterPage = document.getElementById("letter-page");
+
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+    const errorMsg = document.getElementById("error-msg");
+    const bgMusic = document.getElementById("bg-music");
+
+    function startQuiz() {
+      bgMusic.play().catch(() => console.log("Audio play allowed after click"));
+      
+      welcomePage.style.display = "none";
+      quizPage.style.display = "block";
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      errorMsg.style.display = "none";
+      const currentQuiz = quizData[currentQuestionIndex];
+      questionText.innerText = currentQuiz.question;
+      optionsContainer.innerHTML = "";
+
+      currentQuiz.options.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.classList.add("option-btn");
+        btn.innerText = option;
+        btn.onclick = () => checkAnswer(index);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedIndex) {
+      if (selectedIndex === quizData[currentQuestionIndex].correct) {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < quizData.length) {
+          loadQuestion();
+        } else {
+          showGiftPage();
+        }
+      } else {
+        errorMsg.style.display = "block";
+      }
+    }
+
+    function showGiftPage() {
+      quizPage.style.display = "none";
+      giftPage.style.display = "block";
+    }
+
+    function openGift() {
+      giftPage.style.display = "none";
+      letterPage.style.display = "block";
+    }
+
+    // Floating Red & White Glitter/Stars Generation
+    function createGlitter() {
+      const glitter = document.createElement('div');
+      glitter.classList.add('glitter-particle');
+      
+      const glitterList = ['✨', '💎', '🤍', '❤️', '🌹', '⭐'];
+      glitter.innerText = glitterList[Math.floor(Math.random() * glitterList.length)];
+      
+      glitter.style.left = Math.random() * 100 + 'vw';
+      glitter.style.animationDuration = Math.random() * 4 + 4 + 's';
+      glitter.style.fontSize = Math.random() * 18 + 16 + 'px';
+      
+      document.getElementById('glitter-container').appendChild(glitter);
+      
+      setTimeout(() => { glitter.remove(); }, 8000);
+    }
+
+    setInterval(createGlitter, 400);
+  </script>
+</body>
+</html>
